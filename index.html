@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Điều Khiển Xe Robot Cứu Hỏa AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🚒 HỆ THỐNG ĐIỀU KHIỂN XE ROBOT CỨU HỎA THÔNG MINH</h1>
+    <div id="connection-status" class="status online">● Đã kết nối Firebase</div>
+  </header>
+
+  <main class="dashboard">
+    <!-- KHU VỰC 1: CAMERA AI & CẢNH BÁO -->
+    <section class="card">
+      <h2>📷 Camera Giám Sát & Nhận Diện AI</h2>
+      <div class="camera-box">
+        <img id="camera-stream" src="http://127.0.0.1:5000/video_feed" alt="Đang chờ tín hiệu Camera..." />
+      </div>
+      <div class="camera-url-bar">
+        <input type="text" id="stream-url-input" value="http://127.0.0.1:5000/video_feed" placeholder="Nhập link stream camera..." />
+        <button id="btn-update-cam">Đổi nguồn Cam</button>
+      </div>
+      <div id="ai-alert-box" class="alert-box safe">
+        <span>Trạng thái AI:</span>
+        <strong id="ai-person-status">Chưa phát hiện người</strong>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: CẢM BIẾN (NHIỆT ĐỘ + GAS), BƠM & GÓC QUAY -->
+    <section class="card">
+      <h2>🌡️ Dữ Liệu Cảm Biến Trên Xe</h2>
+      <div class="sensor-grid">
+        <div class="sensor-item">
+          <span class="label">Nhiệt độ</span>
+          <span class="value" id="temp-val">-- °C</span>
+        </div>
+        <div class="sensor-item" id="gas-card">
+          <span class="label">Gas / Khói (MQ-2)</span>
+          <span class="value" id="gas-val">An toàn (0)</span>
+        </div>
+      </div>
+
+      <hr />
+
+      <h2>💦 Bơm Phun Nước & Chế Độ</h2>
+      <div class="action-buttons">
+        <button id="btn-pump" class="btn-danger">🚒 BẬT BƠM PHUN NƯỚC (OFF)</button>
+        <button id="btn-mode" class="btn-warning">🤖 CHẾ ĐỘ: THỦ CÔNG</button>
+      </div>
+
+      <hr />
+
+      <h2>🎯 Góc Quay Vòi Phun & Camera AI</h2>
+      <div class="slider-group">
+        <label>Góc Vòi Phun (180°): <strong id="nozzle-val">90°</strong></label>
+        <input type="range" id="nozzle-angle" min="0" max="180" value="90" />
+      </div>
+      <div class="slider-group">
+        <label>Góc Camera AI (360°): <strong id="cam-angle-val">180°</strong></label>
+        <input type="range" id="cam-angle" min="0" max="360" value="180" />
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: ĐIỀU KHIỂN DI CHUYỂN -->
+    <section class="card">
+      <h2>🕹️ Điều Khiển Di Chuyển Xe</h2>
+      <p class="hint">Giữ chuột hoặc dùng phím mũi tên / W A S D</p>
+      <div class="dpad">
+        <div></div>
+        <button class="dpad-btn" data-cmd="FORWARD">▲<br />TIẾN</button>
+        <div></div>
+
+        <button class="dpad-btn" data-cmd="LEFT">◀<br />TRÁI</button>
+        <button class="dpad-btn stop-btn" data-cmd="STOP">■<br />DỪNG</button>
+        <button class="dpad-btn" data-cmd="RIGHT">▶<br />PHẢI</button>
+
+        <div></div>
+        <button class="dpad-btn" data-cmd="BACKWARD">▼<br />LÙI</button>
+        <div></div>
+      </div>
+
+      <div class="slider-group" style="margin-top: 20px;">
+        <label>Tốc độ động cơ (PWM): <strong id="speed-val">180</strong> / 255</label>
+        <input type="range" id="motor-speed" min="100" max="255" value="180" />
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
